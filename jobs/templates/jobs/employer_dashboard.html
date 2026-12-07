@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Employer Dashboard - Elevate Workforce Solutions
+{% endblock %}
+
+{% block content %}
+
+<section class="jobs-heading">
+    <h1>Employer Dashboard</h1>
+    <p>Manage your job vacancies and review applications.</p>
+</section>
+
+<section class="employer-summary">
+
+    <div class="summary-card">
+        <h3>Total Jobs Posted</h3>
+        <p>{{ jobs.count }}</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Total Applications</h3>
+        <p>{{ total_applications }}</p>
+    </div>
+
+</section>
+
+<div class="dashboard-heading">
+    <h2>My Posted Jobs</h2>
+
+    <a href="{% url 'create_job' %}" class="apply-btn">
+        + Post New Job
+    </a>
+</div>
+
+<section class="jobs-container">
+
+    {% for job in jobs %}
+
+        <div class="job-card">
+
+            <div class="job-card-header">
+                <div>
+                    <h3>{{ job.title }}</h3>
+                    <p class="company-name">
+                        {{ job.location }}
+                    </p>
+                </div>
+
+                <span class="job-type">
+                    {{ job.job_type }}
+                </span>
+            </div>
+
+            <div class="job-details">
+                <p>
+                    <strong>Salary:</strong>
+                    {% if job.salary %}
+                        NPR {{ job.salary|floatformat:2 }}
+                    {% else %}
+                        Negotiable
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Posted:</strong>
+                    {{ job.created_at|date:"d M Y" }}
+                </p>
+
+                <p>
+                    <strong>Applications Received:</strong>
+                    {{ job.applications.count }}
+                </p>
+            </div>
+
+            <p class="job-description">
+                {{ job.description|truncatewords:25 }}
+            </p>
+
+            <div class="job-card-actions">
+
+                <a href="{% url 'view_applications' job.id %}"
+                   class="apply-btn">
+                    View Applications
+                </a>
+
+                <a href="{% url 'edit_job' job.id %}"
+                   class="job-edit-btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_job' job.id %}"
+                   class="job-delete-btn">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="no-jobs">
+            <h3>You haven't posted any jobs yet.</h3>
+            <p>Start attracting talented candidates by publishing your first vacancy.</p>
+
+            <a href="{% url 'create_job' %}" class="apply-btn">
+                Post Your First Job
+            </a>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

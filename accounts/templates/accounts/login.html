@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Login - Elevate Workforce Solutions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Elevate Workforce Solutions</h1>
+        <p>Welcome back! Login to your account.</p>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <h2>Login</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Don't have an account?</p>
+            <a href="{% url 'register' %}">Create an Account</a>
+
+            <p><a href="{% url 'home' %}">Back to Home</a></p>
+        </section>
+    </main>
+</body>
+</html>

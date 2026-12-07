@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+My Applications - Elevate Workforce Solutions
+{% endblock %}
+
+{% block content %}
+
+<section class="jobs-heading">
+    <h1>My Dashboard</h1>
+    <p>Track your job applications and career opportunities.</p>
+</section>
+
+<section class="jobs-section">
+
+    <h2>My Applications</h2>
+
+    {% for application in applications %}
+
+        <div class="job-card">
+
+            <div class="job-card-header">
+                <div>
+                    <h3>{{ application.job.title }}</h3>
+                    <p class="company-name">
+                        {{ application.job.company.username }}
+                    </p>
+                </div>
+
+                <span class="job-type">
+                    {{ application.job.job_type }}
+                </span>
+            </div>
+
+            <div class="job-details">
+                <p>
+                    <strong>Location:</strong>
+                    {{ application.job.location }}
+                </p>
+
+                <p>
+                    <strong>Applied on:</strong>
+                    {{ application.applied_at|date:"d M Y" }}
+                </p>
+            </div>
+
+            <p>
+                <strong>Your Cover Letter:</strong>
+                <p>
+    <strong>Application Status:</strong>
+
+    <span class="status-badge
+        {% if application.status == 'PENDING' %}status-pending
+        {% elif application.status == 'REVIEWED' %}status-reviewed
+        {% elif application.status == 'SHORTLISTED' %}status-shortlisted
+        {% elif application.status == 'ACCEPTED' %}status-accepted
+        {% elif application.status == 'REJECTED' %}status-rejected
+        {% endif %}">
+
+        {{ application.get_status_display }}
+
+    </span>
+</p>
+                {{ application.cover_letter|truncatewords:25 }}
+            </p>
+
+            <p class="application-status">
+                <strong>Status:</strong> Submitted
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="no-jobs">
+            <h3>No Applications Yet</h3>
+            <p>You haven't applied for any jobs yet.</p>
+
+            <a href="{% url 'job_list' %}" class="apply-btn">
+                Explore Jobs
+            </a>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

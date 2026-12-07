@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Elevate Workforce Solutions{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="navbar">
+
+            <a href="{% url 'home' %}" class="brand">
+                Elevate Workforce
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'job_list' %}">Find Jobs</a>
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Contact Us</a>
+                {% if user.is_authenticated %}
+
+                {% if user.role == "EMPLOYER" %}
+                <a href="{% url 'create_job' %}">Post a Job</a>
+                <a href="{% url 'employer_dashboard' %}">Dashboard</a>
+
+                {% elif user.role == "JOB_SEEKER" %}
+                <a href="{% url 'job_seeker_dashboard' %}">My Applications</a>
+                {% endif %}
+
+                <span class="welcome-user">
+                    Hello, {{ user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+
+                {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="nav-register">
+                    Register
+                </a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+        {% if messages %}
+        {% for message in messages %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 Elevate Workforce Solutions.
+            All rights reserved.
+        </p>
+    </footer>
+
+</body>
+
+</html>

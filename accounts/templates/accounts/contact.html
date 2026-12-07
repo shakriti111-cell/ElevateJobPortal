@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Contact Us - Elevate Workforce Solutions
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <h1>Get in Touch</h1>
+    <p>Have a question? We'd love to hear from you.</p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+        <h2>Contact Information</h2>
+
+        <p>
+            Whether you are a job seeker or an employer,
+            feel free to contact us using the form.
+        </p>
+
+        <div class="contact-detail">
+            <h3>Our Location</h3>
+            <p>Kathmandu, Nepal</p>
+        </div>
+
+        <div class="contact-detail">
+            <h3>Our Services</h3>
+            <p>Job Search and Recruitment Support</p>
+        </div>
+    </div>
+
+    <div class="contact-form-section">
+
+        <h2>Send Us a Message</h2>
+
+        {% if submitted %}
+            <p class="success-message">
+                Your message has been submitted successfully!
+            </p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="contact-submit-btn">
+                Send Message
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

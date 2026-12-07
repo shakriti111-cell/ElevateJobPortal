@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+
+<head>
+    <title>Job Applications - Elevate Workforce Solutions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Elevate Workforce Solutions</h1>
+        <p>Review applications submitted by job seekers.</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Applications for {{ job.title }}</h2>
+
+        {% for application in applications %}
+
+        <section class="dashboard">
+
+            <h3>Applicant: {{ application.applicant.username }}</h3>
+
+            <p>
+                <strong>Email:</strong>
+                {{ application.applicant.email }}
+            </p>
+
+            <p>
+                <strong>Cover Letter:</strong>
+                {{ application.cover_letter|linebreaks }}
+            </p>
+
+            <p>
+                <strong>Applied At:</strong>
+                {{ application.applied_at|date:"d M Y, h:i A" }}
+            </p>
+
+            <p>
+                <strong>Application Status:</strong>
+                {{ application.get_status_display }}
+            </p>
+
+            <a href="{% url 'update_application_status' application.id %}" class="job-edit-btn">
+                Update Status
+            </a>
+
+        </section>
+
+        {% empty %}
+
+        <section class="dashboard">
+            <p>No applications have been submitted for this job yet.</p>
+        </section>
+
+        {% endfor %}
+
+        <p>
+            <a href="{% url 'employer_dashboard' %}">
+                Back to Employer Dashboard
+            </a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>

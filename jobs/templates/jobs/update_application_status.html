@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Update Application Status - Elevate Workforce Solutions
+{% endblock %}
+
+{% block content %}
+
+<section class="jobs-heading">
+    <h1>Update Application Status</h1>
+    <p>Manage the progress of a job application.</p>
+</section>
+
+<section class="status-form-container">
+
+    <div class="status-form-card">
+
+        <h2>Applicant Details</h2>
+
+        <p>
+            <strong>Applicant:</strong>
+            {{ application.applicant.username }}
+        </p>
+
+        <p>
+            <strong>Job:</strong>
+            {{ application.job.title }}
+        </p>
+
+        <p>
+            <strong>Current Status:</strong>
+            {{ application.get_status_display }}
+        </p>
+
+        <hr>
+
+        <h2>Change Status</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="apply-btn">
+                Update Status
+            </button>
+        </form>
+
+        <p>
+            <a href="{% url 'view_applications' application.job.id %}">
+                Back to Applications
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Delete Job - Elevate Workforce Solutions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Elevate Workforce Solutions</h1>
+        <p>Manage your job postings.</p>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <h2>Delete Job</h2>
+
+            <p>
+                Are you sure you want to delete
+                <strong>{{ job.title }}</strong>?
+            </p>
+
+            <p>This action cannot be undone.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit">Yes, Delete Job</button>
+                <a href="{% url 'employer_dashboard' %}">
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

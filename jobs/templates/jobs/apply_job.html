@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Apply for Job - Elevate Workforce Solutions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Elevate Workforce Solutions</h1>
+        <p>Take the next step in your career.</p>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <h2>Apply for {{ job.title }}</h2>
+
+            <p><strong>Company:</strong> {{ job.company.username }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">Submit Application</button>
+            </form>
+
+            <p>
+                <a href="{% url 'job_list' %}">Back to Job Listings</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

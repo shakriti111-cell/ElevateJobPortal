@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Find Jobs - Elevate Workforce Solutions
+{% endblock %}
+
+{% block content %}
+
+<section class="jobs-heading">
+    <h1>Find Your Next Job</h1>
+    <p>Explore opportunities and take the next step in your career.</p>
+</section>
+
+<section class="jobs-section">
+
+    <h2>Available Job Opportunities</h2>
+
+    <div class="jobs-container">
+
+        {% for job in page_obj %}
+
+            <div class="job-card">
+
+                <div class="job-card-header">
+                    <div>
+                        <h3>{{ job.title }}</h3>
+                        <p class="company-name">
+                            {{ job.company.username }}
+                        </p>
+                    </div>
+
+                    <span class="job-type">
+                        {{ job.job_type }}
+                    </span>
+                </div>
+
+                <div class="job-details">
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job.location }}
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        {% if job.salary %}
+                            NPR {{ job.salary|floatformat:2 }}
+                        {% else %}
+                            Negotiable
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Posted:</strong>
+                        {{ job.created_at|date:"d M Y" }}
+                    </p>
+
+                </div>
+
+                <p class="job-description">
+                    {{ job.description|truncatewords:30 }}
+                </p>
+
+                <div class="job-card-actions">
+
+                    {% if user.is_authenticated and user == job.company %}
+
+                        <a href="{% url 'edit_job' job.id %}"
+                           class="job-edit-btn">
+                            Edit Job
+                        </a>
+
+                        <a href="{% url 'delete_job' job.id %}"
+                           class="job-delete-btn">
+                            Delete Job
+                        </a>
+
+                    {% elif user.is_authenticated and user.role == "JOB_SEEKER" %}
+
+                        <a href="{% url 'apply_job' job.id %}"
+                           class="apply-btn">
+                            Apply Now
+                        </a>
+
+                    {% elif not user.is_authenticated %}
+
+                        <a href="{% url 'login' %}"
+                           class="apply-btn">
+                            Login to Apply
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-jobs">
+                <h3>No Jobs Available</h3>
+                <p>There are currently no job opportunities listed.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% if page_obj.has_other_pages %}
+
+<section class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">
+            Next
+        </a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">
+            Last
+        </a>
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+{% endblock %}
